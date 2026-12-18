@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
-    <img alt="make-smith — Portable, self-documenting Makefiles for your coding agent" src="./assets/hero-light.svg" width="760" />
+    <img alt="make-smith, with the hyphen drawn as the hard tab every Makefile recipe needs" src="./assets/hero-light.svg" width="760" />
   </picture>
 
   <p><strong>An agent skill that fingerprints your repo and generates GNU Make 3.81-safe Makefiles.</strong></p>
@@ -201,6 +201,7 @@ help: ## Show available targets
 
 ```text
 make-smith/
+├── LICENSE
 ├── README.md
 ├── SKILL.md
 └── assets/
@@ -216,4 +217,4 @@ make-smith/
 
 ## License
 
-MIT
+[MIT](./LICENSE)
