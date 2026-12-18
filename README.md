@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
-    <img alt="make-smith, with the hyphen drawn as the hard tab every Makefile recipe needs" src="./assets/hero-light.svg" width="760" />
+    <img alt="make-smith" src="./assets/hero-light.svg" width="760" />
   </picture>
 
   <p><strong>An agent skill that fingerprints your repo and generates GNU Make 3.81-safe Makefiles.</strong></p>
@@ -56,6 +56,18 @@ cp SKILL.md ~/.claude/skills/make-smith/SKILL.md
 mkdir -p ~/.agents/skills/make-smith
 cp SKILL.md ~/.agents/skills/make-smith/SKILL.md
 ```
+
+</details>
+
+<details>
+<summary><strong>Table of Contents</strong></summary>
+
+- [Install](#install)
+- [What It Prevents](#what-it-prevents)
+- [Supported Stacks](#supported-stacks)
+- [Workflow](#workflow)
+- [Reference Output](#reference-output)
+- [License](#license)
 
 </details>
 
@@ -205,6 +217,7 @@ make-smith/
 ├── README.md
 ├── SKILL.md
 └── assets/
+    ├── build_hero.py
     ├── demo-dark.svg
     ├── demo-light.svg
     ├── hero-dark.svg

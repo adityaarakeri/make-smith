@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 356" width="840" height="356" role="img" aria-label="Terminal output from make COLOR=1 help and make APP_NAME=worker build">
+  <rect x="0.5" y="0.5" width="839" height="355" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+  <text x="808" y="30" text-anchor="end" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11.5" fill="#6e7781">make-smith · generated makefile</text>
+
+  <text x="32" y="54" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="13.5" font-weight="700" fill="#059669">$</text>
+  <text x="48" y="54" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="13.5" font-weight="600" fill="#1f2328">make COLOR=1 help</text>
+
+  <text x="32" y="78" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="13.5" fill="#57606a">Usage:</text>
+  <text x="48" y="96" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="13.5" fill="#1f2328">make <tspan fill="#0284c7">&lt;target&gt;</tspan> [COLOR=1]</text>
+
+  <text x="32" y="120" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="13.5" fill="#57606a">Targets:</text>
+
+  <text x="48" y="138" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="13.5" fill="#0284c7">build</text>
+  <text x="194" y="138" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="13.5" fill="#57606a">Compile binary into the bin directory</text>
+
+  <text x="48" y="156" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="13.5" fill="#0284c7">run</text>
+  <text x="194" y="156" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="13.5" fill="#57606a">Run the application locally</text>
+
+  <text x="48" y="174" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="13.5" fill="#0284c7">test</text>
+  <text x="194" y="174" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="13.5" fill="#57606a">Run tests</text>
+
+  <text x="48" y="192" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="13.5" fill="#0284c7">test-race</text>
+  <text x="194" y="192" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="13.5" fill="#57606a">Run tests with race detector (requires cgo)</text>
+
+  <text x="48" y="210" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="13.5" fill="#0284c7">vet</text>
+  <text x="194" y="210" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="13.5" fill="#57606a">Run go vet static analysis</text>
+
+  <text x="48" y="228" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="13.5" fill="#0284c7">tidy</text>
+  <text x="194" y="228" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="13.5" fill="#57606a">Clean up go.mod and go.sum</text>
+
+  <text x="48" y="246" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="13.5" fill="#0284c7">clean</text>
+  <text x="194" y="246" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="13.5" fill="#57606a">Remove build artifacts</text>
+
+  <text x="48" y="264" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="13.5" fill="#0284c7">help</text>
+  <text x="194" y="264" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="13.5" fill="#57606a">Show available targets</text>
+
+  <line x1="32" y1="282" x2="808" y2="282" stroke="#d0d7de" stroke-width="1"/>
+
+  <text x="32" y="304" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="13.5" font-weight="700" fill="#059669">$</text>
+  <text x="48" y="304" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="13.5" font-weight="600" fill="#1f2328">make APP_NAME=worker GO_LDFLAGS="-s -w" build</text>
+  <text x="32" y="322" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="13.5" fill="#0284c7">→ Building worker (a1b2c3d)...</text>
+  <text x="32" y="340" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="13.5" fill="#57606a">go build -ldflags="-s -w" -o bin/worker ./cmd/worker</text>
+</svg>
