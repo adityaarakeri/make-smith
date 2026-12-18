@@ -36,6 +36,12 @@
 npx skills add adityaarakeri/make-smith
 ```
 
+For Google Antigravity (`agy`), install it directly as a plugin:
+
+```bash
+agy plugin install https://github.com/adityaarakeri/make-smith
+```
+
 Once installed, ask your coding agent in any repository:
 
 - *"Create a Makefile for this repo"*
@@ -43,16 +49,20 @@ Once installed, ask your coding agent in any repository:
 - *"Modernize our existing Makefile with a help menu and clean targets"*
 
 <details>
-<summary><strong>Manual installation (Claude Code, OpenCode, Codex CLI)</strong></summary>
+<summary><strong>Manual installation (Antigravity, Claude Code, OpenCode, Codex CLI)</strong></summary>
 
 Copy the skill, references and validator into your agent's global or project-level skills directory:
 
 ```bash
+# Google Antigravity (agy) global skills directory
+mkdir -p ~/.gemini/config/skills/make-smith
+cp -R SKILL.md references scripts ~/.gemini/config/skills/make-smith/
+
 # Claude Code (OpenCode also reads this directory)
 mkdir -p ~/.claude/skills/make-smith
 cp -R SKILL.md references scripts ~/.claude/skills/make-smith/
 
-# Shared agents directory (Codex CLI and compatible agents)
+# Shared agents directory (Codex CLI, Antigravity and compatible agents)
 mkdir -p ~/.agents/skills/make-smith
 cp -R SKILL.md references scripts ~/.agents/skills/make-smith/
 ```
@@ -129,7 +139,7 @@ See the [complete Go Makefile](references/examples.md) for a working help menu, 
 
 ## Verification
 
-Run `sh tests/run.sh` from this repository. The suite extracts the Go example and checks cleanup, dotenv isolation and dry runs. Small Rust, Python, Node, C++ and mixed fixtures exercise the validator. They do not compile applications or test automatic stack detection.
+Run `sh tests/run.sh` from this repository. The suite extracts the Go example and checks cleanup, dotenv isolation and dry runs. Small Rust, Python, Node, C++ and mixed fixtures exercise the validator. They do not compile applications or test automatic stack detection. When `agy` is installed, the suite also validates `plugin.json` and tests installing the plugin into a temporary `HOME`.
 
 In a trusted project with a safe help target, run `sh /path/to/make-smith/scripts/validate-makefile.sh build test` with the goals you want to check. Set `MAKE_BIN` to select a GNU Make executable. The script executes help and dry-runs the named goals. Review the Makefile first because parsing and recursive recipes can execute code even under `-n`.
 

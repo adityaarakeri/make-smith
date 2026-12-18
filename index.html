@@ -140,6 +140,8 @@ details{display:none}
 <section id="install"><h2><span>01</span>Install the skill</h2>
 <p>Run this in your project root and choose your coding agent in the installer.</p>
 <figure><figcaption>Shell</figcaption><pre><b>npx</b> skills add adityaarakeri/make-smith</pre></figure>
+<p>In Google Antigravity (<code>agy</code>), install it directly as a plugin:</p>
+<figure><figcaption>Shell</figcaption><pre><b>agy</b> plugin install https://github.com/adityaarakeri/make-smith</pre></figure>
 </section>
 <section id="stack"><h2><span>02</span>Choose your stack</h2>
 <p>Select a language or tool to see what Make-Smith should look for. Copy the prompt into your coding agent.</p>
@@ -162,7 +164,7 @@ details{display:none}
 <label><input type="checkbox">Help lists the new goals and existing public commands.</label>
 <label><input type="checkbox">The dry run uses the correct paths, flags and package manager.</label>
 <label><input type="checkbox">A safe build or test passed in the intended environment.</label>
-<p>To check several goals at once, point the validator at your installed skill. This example assumes a shared agents installation and a project with help, build and test targets.</p>
+<p>To check several goals at once, point the validator at your installed skill. This example assumes a shared agents installation and a project with help, build and test targets. For an Antigravity plugin install, use <code>~/.gemini/config/plugins/make-smith/scripts/validate-makefile.sh</code> instead.</p>
 <figure><figcaption>Shell</figcaption><pre><b>sh</b> ~/.agents/skills/make-smith/scripts/validate-makefile.sh build test</pre></figure>
 </section>
 <section id="rollback"><h2>Rollback</h2>

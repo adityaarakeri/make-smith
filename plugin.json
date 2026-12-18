@@ -1,0 +1,22 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "make-smith",
+  "displayName": "Make-Smith",
+  "version": "1.0.0",
+  "description": "Create, extend, migrate or audit GNU Makefiles for single projects and monorepos.",
+  "author": {
+    "name": "adityaarakeri",
+    "url": "https://github.com/adityaarakeri"
+  },
+  "homepage": "https://github.com/adityaarakeri/make-smith",
+  "repository": "https://github.com/adityaarakeri/make-smith",
+  "license": "MIT",
+  "skills": [
+    "."
+  ],
+  "suggestedPrompts": [
+    "Create a Makefile for this repo",
+    "Use make-smith to generate build targets for this project",
+    "Modernize our existing Makefile with a help menu and clean targets"
+  ]
+}

@@ -84,4 +84,14 @@ done
 if sh "$validator" missing >missing.log 2>&1; then fail 'accepted missing target'; fi
 printf 'broken:\n    echo spaces\n' >> Makefile
 if sh "$validator" check >broken.log 2>&1; then fail 'accepted spaces in recipe'; fi
+if command -v agy >/dev/null 2>&1; then
+    agy plugin validate --strict "$root" >/dev/null || fail 'agy plugin validation failed'
+    mkdir "$work/agy-home"
+    HOME="$work/agy-home" agy plugin install "$root" >/dev/null || fail 'agy plugin install failed'
+    HOME="$work/agy-home" agy plugin list --json > "$work/agy-plugins.json" || fail 'agy plugin list failed'
+    grep -F '"make-smith"' "$work/agy-plugins.json" >/dev/null || fail 'make-smith missing from agy plugin list'
+    for file in SKILL.md references/examples.md scripts/validate-makefile.sh; do
+        test -f "$work/agy-home/.gemini/config/plugins/make-smith/$file" || fail "missing staged plugin file $file"
+    done
+fi
 echo 'All Make-Smith tests passed.'
