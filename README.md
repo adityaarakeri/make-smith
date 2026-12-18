@@ -45,16 +45,16 @@ Once installed, ask your coding agent in any repository:
 <details>
 <summary><strong>Manual installation (Claude Code, OpenCode, Codex CLI)</strong></summary>
 
-Copy `SKILL.md` into your agent's global or project-level skills directory:
+Copy the skill, references and validator into your agent's global or project-level skills directory:
 
 ```bash
 # Claude Code (OpenCode also reads this directory)
 mkdir -p ~/.claude/skills/make-smith
-cp SKILL.md ~/.claude/skills/make-smith/SKILL.md
+cp -R SKILL.md references scripts ~/.claude/skills/make-smith/
 
 # Shared agents directory (Codex CLI and compatible agents)
 mkdir -p ~/.agents/skills/make-smith
-cp SKILL.md ~/.agents/skills/make-smith/SKILL.md
+cp -R SKILL.md references scripts ~/.agents/skills/make-smith/
 ```
 
 </details>
@@ -77,20 +77,20 @@ Ad-hoc Makefiles written by coding agents routinely break on Apple's stock GNU M
 
 | Failure Mode | Ad-Hoc Makefile | `make-smith` |
 | :--- | :--- | :--- |
-| macOS Make 3.81 | Uses `.ONESHELL`, `.SHELLFLAGS`, `!=`, or `$(file ...)` | Uses `SHELL := /usr/bin/env bash -eo pipefail` only |
+| macOS Make 3.81 | Uses `.ONESHELL`, `.SHELLFLAGS`, `!=`, or `$(file ...)` | Uses portable recipes and checks the installed Make version |
 | Env var leaks | Overloads `LDFLAGS`, `PORT`, `GO` with `?=` | Namespaces overrides (`GO_LDFLAGS`, `APP_NAME`), `:=` default |
-| Existing build files | Silently clobbers `Makefile` or ignores `justfile` | Stops to ask on `Makefile`/`CMakeLists.txt`; wraps `just`/`Taskfile` |
+| Existing build files | Silently clobbers `Makefile` or ignores `justfile` | Preserves existing goals and wraps native tasks |
 | CI / log noise | Hardcodes ANSI escapes or raw ESC bytes | `COLOR ?= 0` default, `COLOR=1` opt-in, respects `NO_COLOR` |
 | Multi-stack repos | Stops at first language or guesses entrypoints | Additive targets (`build-api`, `build-web`) + umbrella `build` |
 | Broken recipes | Space indentation, unescaped `$1`, GNU `sed -i` | Hard tabs, `$$` escaping, POSIX utils, `make -n` verified |
 
-**Honest tradeoffs:** If your team standardizes on `just`, `Taskfile.yml`, or Bazel, keep those native runners instead of adding Make on top. When `.env` or `.env.example` is present, `-include .env` parses it with Make syntax (unquoted values, `$$` for literal `$`, and explicit named `export`).
+The skill leaves dotenv parsing to the project loader. Including a dotenv file directly lets Make evaluate its contents as code.
 
 ## Supported Stacks
 
 `make-smith` scans the root directory plus `services/`, `apps/`, `packages/`, `backend/`, `frontend/`, and `cmd/`, inspecting real scripts (`package.json`, `pyproject.toml`, Go `cmd/`) instead of guessing entrypoints.
 
-| Indicators | Stack | Generated Targets |
+| Indicators | Stack | Candidate Targets |
 | :--- | :--- | :--- |
 | `go.mod` | Go | `build`, `run`, `test`, `test-race`, `vet`, `tidy`, `clean` |
 | `Cargo.toml` | Rust | `build`, `release`, `run`, `test`, `clippy`, `fmt`, `clean` |
@@ -99,7 +99,7 @@ Ad-hoc Makefiles written by coding agents routinely break on Apple's stock GNU M
 | `*.c`, `*.cc`, `*.cpp`, `*.h` | C / C++ | `debug`, `release`, `clean`, `-MMD -MP` (`CMakeLists.txt` when multi-dep) |
 | `Dockerfile`, `docker-compose.yml` | Containers | `docker-build`, `up`, `down`, `logs` |
 
-Go linker version stamping (`-X main.version=...`) is only emitted when `var version` exists in package `main`. Multi-dependency C/C++ projects with `cmake` installed get a `CMakeLists.txt` paired with a thin root `Makefile` wrapper.
+Go linker version stamping (`-X main.version=...`) is only emitted when `var version` exists in package `main`. New multi-library C/C++ projects may use a `CMakeLists.txt` paired with a thin root `Makefile` wrapper.
 
 ## Workflow
 
@@ -108,7 +108,7 @@ flowchart LR
   A["1. Audit Host & Files"] --> B["2. Fingerprint Stacks"] --> C["3. Emit Make 3.81 File"] --> D["4. Verify (make help & -n)"]
 ```
 
-Before writing anything, the skill runs `command -v make gmake cmake ninja` and provides OS-specific install commands (`xcode-select --install`, `brew`, `apt`, `choco`/`scoop`, or WSL) if `make` is absent. After generating the `Makefile`, it verifies syntax and target layout with `make help` and `make -n`.
+Ask for an audit to receive findings without edits, or request a migration to preserve existing public targets while updating their implementation. For new files, the skill checks available tools, workspace membership and CI commands before selecting targets.
 
 ### Using the Generated Makefile
 
@@ -120,113 +120,18 @@ make
 make COLOR=1 help
 
 # Override default variables on the fly
-make APP_NAME=worker GO_LDFLAGS="-s -w" build
+make GO_LDFLAGS="-s -w" build
 ```
 
 ## Reference Output
 
-<details>
-<summary><strong>Example generated Makefile (Go repo with .env.example)</strong></summary>
+See the [complete Go Makefile](references/examples.md) for a working help menu, version stamping and cleanup restricted to one binary.
 
-```makefile
-# ==============================================================================
-# Project Makefile
-# ==============================================================================
+## Verification
 
-SHELL := /usr/bin/env bash -eo pipefail
-.DEFAULT_GOAL := help
-THIS_MAKEFILE := $(lastword $(MAKEFILE_LIST))
+Run `sh tests/run.sh` from this repository. The suite extracts the Go example and checks cleanup, dotenv isolation and dry runs. Small Rust, Python, Node, C++ and mixed fixtures exercise the validator. They do not compile applications or test automatic stack detection.
 
-# Optional local overrides: unquoted values, write $ as $$
--include .env
-export APP_ENV APP_PORT
-
-# --- Variables ----------------------------------------------------------------
-APP_NAME   ?= service
-GO         := go
-BIN_DIR    := bin
-MAIN_PKG   := ./cmd/$(APP_NAME)
-GIT_COMMIT := $(shell git rev-parse --short HEAD 2>/dev/null || echo "dev")
-# -X main.version only because package main declares `var version string`
-GO_LDFLAGS ?= -s -w -X main.version=$(GIT_COMMIT)
-
-# --- Output Formatting --------------------------------------------------------
-# Pass COLOR=1 to enable ANSI colors (respects NO_COLOR)
-COLOR ?= 0
-ifndef NO_COLOR
-ifeq ($(COLOR),1)
-  CYAN  := $(shell printf '\033[36m')
-  GREEN := $(shell printf '\033[32m')
-  RESET := $(shell printf '\033[0m')
-endif
-endif
-
-# --- Build & Run --------------------------------------------------------------
-.PHONY: build
-build: ## Compile binary into the bin directory
-	@printf "$(CYAN)→ Building $(APP_NAME) ($(GIT_COMMIT))...$(RESET)\n"
-	@mkdir -p $(BIN_DIR)
-	$(GO) build -ldflags="$(GO_LDFLAGS)" -o $(BIN_DIR)/$(APP_NAME) $(MAIN_PKG)
-
-.PHONY: run
-run: ## Run the application locally
-	@printf "$(GREEN)→ Running $(APP_NAME)...$(RESET)\n"
-	$(GO) run $(MAIN_PKG)
-
-# --- Quality & Dependencies ---------------------------------------------------
-.PHONY: test
-test: ## Run tests
-	@printf "$(CYAN)→ Running tests...$(RESET)\n"
-	$(GO) test ./...
-
-.PHONY: test-race
-test-race: ## Run tests with race detector (requires cgo)
-	@printf "$(CYAN)→ Running tests with -race...$(RESET)\n"
-	CGO_ENABLED=1 $(GO) test -race ./...
-
-.PHONY: vet
-vet: ## Run go vet static analysis
-	@printf "$(CYAN)→ Vetting code...$(RESET)\n"
-	$(GO) vet ./...
-
-.PHONY: tidy
-tidy: ## Clean up go.mod and go.sum
-	@printf "$(CYAN)→ Tidying modules...$(RESET)\n"
-	$(GO) mod tidy
-
-# --- Utilities ----------------------------------------------------------------
-.PHONY: clean
-clean: ## Remove build artifacts
-	@printf "$(CYAN)→ Cleaning $(BIN_DIR)/...$(RESET)\n"
-	rm -rf $(BIN_DIR)
-
-.PHONY: help
-help: ## Show available targets
-	@awk 'BEGIN {FS = ":.*##"; printf "\nUsage:\n  make $(CYAN)<target>$(RESET) [COLOR=1]\n\nTargets:\n"} \
-		/^[a-zA-Z0-9_.\/-]+:.*##/ { printf "  $(CYAN)%-16s$(RESET) %s\n", $$1, $$2 }' $(THIS_MAKEFILE)
-```
-
-</details>
-
-<details>
-<summary><strong>Repository structure</strong></summary>
-
-```text
-make-smith/
-├── LICENSE
-├── README.md
-├── SKILL.md
-└── assets/
-    ├── build_hero.py
-    ├── demo-dark.svg
-    ├── demo-light.svg
-    ├── hero-dark.svg
-    ├── hero-light.svg
-    ├── social-preview.png
-    └── social-preview.svg
-```
-
-</details>
+In a trusted project with a safe help target, run `sh /path/to/make-smith/scripts/validate-makefile.sh build test` with the goals you want to check. Set `MAKE_BIN` to select a GNU Make executable. The script executes help and dry-runs the named goals. Review the Makefile first because parsing and recursive recipes can execute code even under `-n`.
 
 ## License
 
