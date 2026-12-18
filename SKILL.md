@@ -1,6 +1,6 @@
 ---
 name: make-smith
-description: Inspects local build tools (make, gmake, cmake, ninja) and repository structure to generate a clean, self-documenting, GNU Make 3.81-compatible Makefile (and CMakeLists.txt when appropriate). Use when the user wants make-based tasks for a project: initializing, creating, or modernizing a Makefile, adding build targets, a make help menu, or using make as a task runner.
+description: "Inspects local build tools (make, gmake, cmake, ninja) and repository structure to generate a clean, self-documenting, GNU Make 3.81-compatible Makefile (and CMakeLists.txt when appropriate). Use when the user wants make-based tasks for a project: initializing, creating, or modernizing a Makefile, adding build targets, a make help menu, or using make as a task runner."
 ---
 
 # Make-Smith: Ergonomic Makefile Architect

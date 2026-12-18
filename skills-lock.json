@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "handcraft-readme": {
+      "commit": "af17134acef6a49df7435f351b6087d7f49fdcf1",
+      "computedHash": "97ffe02863fc699135c6cffa724b0b3342e54843f665098629228ac9406f2862",
+      "skillPath": "SKILL.md",
+      "source": "adityaarakeri/handcraft-readme",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
